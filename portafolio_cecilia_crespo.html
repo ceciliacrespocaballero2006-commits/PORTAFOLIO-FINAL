@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio Evaluación Final – Cecilia Crespo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ucb-blue: #003087;
+    --ucb-gold: #C8962D;
+    --ucb-gold-light: #F0C96A;
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --sidebar-bg: #003087;
+    --text-primary: #1A1A1A;
+    --text-secondary: #555;
+    --text-muted: #888;
+    --border: #E2DDD5;
+    --sidebar-width: 260px;
+    --accent-line: 3px solid var(--ucb-gold);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 2rem;
+  }
+
+  .sidebar-header {
+    padding: 1.6rem 1.4rem 1.2rem;
+    border-bottom: 1px solid rgba(200,150,45,0.35);
+  }
+
+  .sidebar-header .shield {
+    width: 52px;
+    height: 52px;
+    background: var(--ucb-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.8rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ucb-blue);
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+
+  .sidebar-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+
+  .sidebar-header p {
+    font-size: 0.68rem;
+    color: var(--ucb-gold-light);
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .sidebar-student {
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid rgba(200,150,45,0.2);
+  }
+
+  .sidebar-student .label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ucb-gold-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .sidebar-student .name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  .sidebar-student .date {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.2rem;
+  }
+
+  nav {
+    padding: 1rem 0;
+    flex: 1;
+  }
+
+  nav ul { list-style: none; }
+
+  nav ul li a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1.4rem;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.77rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+    line-height: 1.3;
+  }
+
+  nav ul li a .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ucb-gold);
+    flex-shrink: 0;
+    width: 18px;
+  }
+
+  nav ul li a:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    border-left-color: rgba(200,150,45,0.5);
+  }
+
+  nav ul li a.active {
+    color: #fff;
+    background: rgba(200,150,45,0.18);
+    border-left-color: var(--ucb-gold);
+    font-weight: 600;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    padding: 0;
+  }
+
+  /* Cover hero */
+  .hero {
+    background: linear-gradient(135deg, var(--ucb-blue) 0%, #001a4d 100%);
+    padding: 4rem 3.5rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 2px solid rgba(200,150,45,0.2);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,150,45,0.12);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--ucb-gold);
+    color: var(--ucb-blue);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--ucb-gold-light);
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .hero-meta .label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .hero-meta .value {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  /* Sections */
+  .section {
+    padding: 3rem 3.5rem;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 0;
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--ucb-gold);
+    background: rgba(200,150,45,0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+  }
+
+  .section-tag {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--ucb-blue);
+    margin-bottom: 0.4rem;
+    border-left: var(--accent-line);
+    padding-left: 0.8rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    padding-left: 1.1rem;
+  }
+
+  /* Miro embed */
+  .miro-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .miro-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.2rem;
+    background: #F0EDE8;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .miro-toolbar span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .miro-toolbar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ucb-blue);
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid var(--ucb-blue);
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .miro-toolbar a:hover {
+    background: var(--ucb-blue);
+    color: #fff;
+  }
+
+  .miro-toolbar a svg {
+    width: 12px; height: 12px;
+  }
+
+  .miro-frame {
+    width: 100%;
+    height: 540px;
+    border: none;
+    display: block;
+  }
+
+  /* Error cards */
+  .errors-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .error-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+
+  .error-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    background: linear-gradient(to right, rgba(0,48,135,0.04), transparent);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .error-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--ucb-blue);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .error-header h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ucb-blue);
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  .error-header .toggle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .error-header.open .toggle {
+    transform: rotate(180deg);
+  }
+
+  .error-body {
+    padding: 1.2rem 1.4rem;
+    display: none;
+  }
+
+  .error-body.open { display: block; }
+
+  .error-section-label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ucb-gold);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    margin-top: 0.9rem;
+  }
+
+  .error-section-label:first-child { margin-top: 0; }
+
+  .error-body p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* Audit section */
+  .audit-intro {
+    background: linear-gradient(135deg, rgba(0,48,135,0.05), rgba(200,150,45,0.05));
+    border: 1px solid rgba(0,48,135,0.15);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 2rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .audit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.4rem;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+
+  .audit-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.4rem;
+    background: var(--ucb-blue);
+  }
+
+  .audit-card-header .err-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ucb-gold-light);
+    background: rgba(200,150,45,0.25);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .audit-card-header h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  .audit-card-body {
+    padding: 1.2rem 1.4rem;
+  }
+
+  .audit-field {
+    margin-bottom: 1rem;
+  }
+
+  .audit-field:last-child { margin-bottom: 0; }
+
+  .audit-field-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ucb-gold);
+    margin-bottom: 0.35rem;
+  }
+
+  .audit-field p {
+    font-size: 0.81rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .math-block {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    background: #F0EDE8;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    margin: 0.5rem 0;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    color: var(--ucb-blue);
+    overflow-x: auto;
+  }
+
+  .correction-box {
+    background: rgba(0,120,60,0.04);
+    border-left: 3px solid #1a7a45;
+    padding: 0.8rem 1rem;
+    border-radius: 0 4px 4px 0;
+    margin-top: 0.5rem;
+  }
+
+  .correction-box p {
+    font-size: 0.81rem;
+    color: #1a4a2e;
+    line-height: 1.7;
+  }
+
+  /* Cases section */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+
+  .case-header {
+    padding: 1.2rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .case-icon {
+    width: 42px; height: 42px;
+    border-radius: 8px;
+    background: var(--ucb-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .case-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ucb-blue);
+  }
+
+  .case-header .case-tag {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .case-body {
+    padding: 1.4rem;
+  }
+
+  .case-body h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ucb-gold);
+    margin-bottom: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .case-body h4:first-child { margin-top: 0; }
+
+  .case-body p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .case-body ul {
+    padding-left: 1.2rem;
+    margin-top: 0.3rem;
+  }
+
+  .case-body ul li {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.2rem;
+  }
+
+  /* Racy's section */
+  .racys-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+
+  .racys-card-header {
+    background: linear-gradient(135deg, var(--ucb-blue), #00205c);
+    padding: 1.4rem 1.6rem;
+  }
+
+  .racys-card-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .racys-card-header p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .racys-body {
+    padding: 1.6rem;
+  }
+
+  .racys-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .kpi {
+    background: rgba(0,48,135,0.04);
+    border: 1px solid rgba(0,48,135,0.12);
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .kpi .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ucb-blue);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .kpi .lbl {
+    font-size: 0.67rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .racys-body h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ucb-gold);
+    margin-bottom: 0.5rem;
+    margin-top: 1.2rem;
+  }
+
+  .racys-body h4:first-of-type { margin-top: 0; }
+
+  .racys-body p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* Reflection */
+  .questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+  }
+
+  .q-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1rem 1.3rem;
+    cursor: pointer;
+    user-select: none;
+    background: linear-gradient(to right, rgba(0,48,135,0.03), transparent);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .q-header.open {
+    border-bottom-color: var(--border);
+  }
+
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--ucb-gold);
+    background: rgba(200,150,45,0.12);
+    padding: 0.2rem 0.45rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .q-header h3 {
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: var(--ucb-blue);
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  .q-header .toggle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .q-header.open .toggle { transform: rotate(180deg); }
+
+  .q-body {
+    padding: 1.2rem 1.3rem;
+    display: none;
+  }
+
+  .q-body.open { display: block; }
+
+  .q-body p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--ucb-blue);
+    padding: 2rem 3.5rem;
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  .footer .gold { color: var(--ucb-gold-light); }
+
+  /* Utility */
+  .tag-pill {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    background: rgba(0,48,135,0.08);
+    color: var(--ucb-blue);
+    margin: 0.15rem;
+  }
+
+  /* Annex section */
+  .annex-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .annex-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ucb-blue);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .annex-block p, .annex-block li {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .annex-block ul, .annex-block ol {
+    padding-left: 1.4rem;
+    margin-top: 0.4rem;
+  }
+
+  .annex-block li { margin-bottom: 0.4rem; }
+
+  .decision-item {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    margin-bottom: 0.8rem;
+  }
+
+  .decision-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--ucb-gold);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .decision-item p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    #sidebar { width: 220px; }
+    #main { margin-left: 220px; }
+    .hero, .section { padding-left: 2rem; padding-right: 2rem; }
+    .racys-kpis { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside id="sidebar">
+  <div class="sidebar-header">
+    <div class="shield">UCB</div>
+    <h1>Universidad Católica Boliviana "San Pablo"</h1>
+    <p>ePC Business School</p>
+  </div>
+  <div class="sidebar-student">
+    <div class="label">Estudiante</div>
+    <div class="name">Cecilia Claudia<br>Crespo Caballero</div>
+    <div class="date">21 de junio de 2026</div>
+  </div>
+  <nav id="nav">
+    <ul>
+      <li><a href="#inicio" class="active"><span class="num">00</span>Inicio</a></li>
+      <li><a href="#sec1"><span class="num">I</span>Mapa Conceptual</a></li>
+      <li><a href="#sec2"><span class="num">II</span>Bitácora de Errores</a></li>
+      <li><a href="#sec3"><span class="num">III</span>Auditoría Simplex</a></li>
+      <li><a href="#sec4"><span class="num">IV</span>Aplicaciones Reales</a></li>
+      <li><a href="#sec5"><span class="num">V</span>Caso Racy's Store</a></li>
+      <li><a href="#sec6"><span class="num">VI</span>Reflexión Final</a></li>
+      <li><a href="#anexos"><span class="num">A</span>Anexos</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- ── MAIN ── -->
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero" id="inicio">
+    <div class="hero-badge">Evaluación Final · Semestre I – 2026</div>
+    <h1>Portafolio</h1>
+    <h2>Optimización Matemática</h2>
+    <div class="hero-meta">
+      <div>
+        <span class="label">Asignatura</span>
+        <span class="value">Optimización Matemática</span>
+      </div>
+      <div>
+        <span class="label">Institución</span>
+        <span class="value">UCB San Pablo · ePC Business School</span>
+      </div>
+      <div>
+        <span class="label">Fecha de entrega</span>
+        <span class="value">21 de junio de 2026</span>
+      </div>
+      <div>
+        <span class="label">Estudiante</span>
+        <span class="value">Cecilia Claudia Crespo Caballero</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN I: MAPA CONCEPTUAL -->
+  <section class="section" id="sec1">
+    <div class="section-eyebrow">
+      <span class="section-num">SECCIÓN I</span>
+      <span class="section-tag">Mapa Conceptual</span>
+    </div>
+    <h2>Mapa de Optimización Matemática</h2>
+    <p class="section-subtitle">Mapa conceptual completo de los temas abordados durante el semestre. Creado en Miro — se puede navegar directamente en el marco interactivo o abrirlo en pantalla completa.</p>
+
+    <div class="miro-container">
+      <div class="miro-toolbar">
+        <span>📌 Miro Board – Cecilia Crespo</span>
+        <a href="https://miro.com/app/board/uXjVHD16kng=/?share_link_id=126432528972" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M10 1h5v5l-1.9-1.9-5.6 5.6-1.4-1.4 5.6-5.6L10 1zM1 2h7v2H3v9h9V9h2v6H1V2z"/></svg>
+          Abrir en Miro
+        </a>
+      </div>
+      <iframe
+        class="miro-frame"
+        src="https://miro.com/app/live-embed/uXjVHD16kng=/?moveToViewport=-8462,-4046,16923,8091&embedAutoplay=true"
+        allow="fullscreen; clipboard-read; clipboard-write"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- SECCIÓN II: BITÁCORA DE ERRORES -->
+  <section class="section" id="sec2">
+    <div class="section-eyebrow">
+      <span class="section-num">SECCIÓN II</span>
+      <span class="section-tag">Aprendizaje Reflexivo</span>
+    </div>
+    <h2>Bitácora de Errores</h2>
+    <p class="section-subtitle">Durante el semestre atravesé errores de distinta naturaleza: teórico-conceptuales, procedimentales y de actitud. Cada uno fue detectado, analizado y corregido. Haz clic en cualquier error para expandir su análisis.</p>
+
+    <div class="errors-grid">
+
+      <!-- E1 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E01</span>
+          <h3>Simplex Gran M — Separación de la Fila Z</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>Método Simplex con Gran M, al armar y avanzar el tablero inicial, en la etapa donde la fila de "z" queda en función de M.</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Manejaba la fila Z como un solo vector combinado, en lugar de tratarlo como dos partes: el coeficiente que multiplica a M y el término independiente de M. Esto generaba confusión de signos al decidir la variable entrante en cada iteración.</p>
+          <div class="error-section-label">Por qué parecía correcto</div>
+          <p>Al apoyarme en una IA, esta resolvía la fila Z como un solo vector, mientras que en clase aprendimos a separarla en dos filas. La "técnica" de la IA funcionaba de manera directa, entonces no entendía dónde cometía errores.</p>
+          <div class="error-section-label">Detección y corrección</div>
+          <p>Volví a estandarizar separando la fila z en dos vectores. Al separarlas tenía mejor entendimiento, control y orden. M es grande y el signo del coeficiente de M es importante respecto al criterio de optimalidad. Unir las dos columnas hacía que las operaciones pasaran de ser aritméticas a algebraicas.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>La IA sigue métodos de resolución basados en TODA la información disponible, pero no siempre sigue la técnica vista en clase. Fue importante comparar, hallar ventajas y desventajas, y elegir un método que sí pueda asimilar.</p>
+        </div>
+      </div>
+
+      <!-- E2 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E02</span>
+          <h3>Dualidad — Regla de Transformación de Signos según Max/Min</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>Construcción del problema dual a partir del primal, específicamente en la relación entre tipo de restricción/signo de variable del primal y signo de variable/tipo de restricción del dual.</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Confundía qué tipo de restricción del primal correspondía a qué signo de variable dual, mezclando la regla y aplicándola sin distinguir si el primal era de maximización o minimización.</p>
+          <div class="error-section-label">Detección y corrección</div>
+          <p>Al verificar el dual contra la solución óptima del primal (por dualidad fuerte, deberían coincidir los precios sombra) y ver que no coincidían. Entendí que simplemente: si el primal es min, toda la "tabla" se invierte. Entender la lógica matemática eliminó la duda.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>No se trata solo de memorizar qué va con qué; primero se debe entender el problema. Sigo siendo "lenta" al hacer la transformación, pero ahora lo hago bien y entiendo qué y por qué lo estoy haciendo.</p>
+        </div>
+      </div>
+
+      <!-- E3 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E03</span>
+          <h3>Dualidad — Caso con Más Restricciones que Variables</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>En el primer examen parcial, un ejercicio tenía el primal con más restricciones que variables, no sabía cómo transformarlo a dual porque tenía una estructura distinta a la mayoría de ejercicios vistos en clase.</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Asumía incorrectamente que la lógica de asignar signo dependía de que hubiera la misma cantidad de restricciones que de variables. En realidad depende solo de la correspondencia uno a uno entre la restricción primal y la variable dual, sin importar cuántas haya de cada una.</p>
+          <div class="error-section-label">Detección y corrección</div>
+          <p>El dual de un problema con m restricciones y n variables tiene exactamente m variables y n restricciones — es la transposición de la matriz de coeficientes A. Si el primal tiene más restricciones que variables, el dual simplemente tiene más variables que restricciones.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>Las reglas de dualidad se aplican restricción por restricción y variable por variable, nunca en función del tamaño del problema. Mi error no fue conceptual sino de automatización: bajo presión del examen, una estructura no estándar me hizo dudar de una regla que sí sabía.</p>
+        </div>
+      </div>
+
+      <!-- E4 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E04</span>
+          <h3>Análisis de Sensibilidad — Mezcla de Casos sin Guía</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>Análisis de sensibilidad post óptimo, en particular cambios en restricciones frente a los demás casos como nueva variable o nueva restricción.</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Mezclaba el procedimiento de cambios en a_ij con el de los demás casos, aplicando por ejemplo la lógica de recalcular solo la columna cuando en realidad el caso pedía recalcular toda la base.</p>
+          <div class="error-section-label">Corrección realizada</div>
+          <p>Armé un formulario con la estructura de un cuadro resumen con la lógica correcta de cada caso: cuándo ver la columna de resultados, cuándo ver la matriz del tableau final, y cuándo analizar todo el problema incluyendo si la nueva solución es óptima o no.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>Entender la matemática de fondo de cada caso por separado no garantiza poder distinguir correctamente bajo presión si no se automatiza. Al final del curso mi mentalidad cambió: sí, quizás es más fácil replantear todo el problema, pero el análisis de sensibilidad se trata justamente de no hacer eso.</p>
+        </div>
+      </div>
+
+      <!-- E5 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E05</span>
+          <h3>KKT — Falta de Base Previa en Multiplicadores de Lagrange</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>El inicio del tema de condiciones KKT requiere como prerrequisito el manejo de multiplicadores de Lagrange para optimización con restricciones de igualdad.</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Intenté abordar las condiciones KKT sin tener consolidados los multiplicadores de Lagrange, tema que no había visto a profundidad. La primera vez que escuché sobre multiplicadores de Lagrange fue en la clase de optimización mientras aprendíamos KKT.</p>
+          <div class="error-section-label">Corrección realizada</div>
+          <p>Tuve que repasar Lagrange de forma independiente, con ayuda de la IA y tutoriales en YouTube. La conexión clave fue que el multiplicador lambda en KKT es la misma idea que el precio sombra en dualidad de programación lineal — que sí entendía bien.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>No puedo avanzar temas si ignoro el conocimiento previo que no tengo. KKT es una extensión directa de Lagrange a restricciones de desigualdad; saltarse esa base genera una deuda que se paga después con confusión y frustración. Además debí levantar la mano cuando el profesor preguntó si habíamos visto multiplicadores de Lagrange.</p>
+        </div>
+      </div>
+
+      <!-- E6 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E06</span>
+          <h3>KKT — Aplicación de los Cuatro Casos de Holgura Complementaria</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>Aplicación práctica de las condiciones KKT en problemas con dos restricciones de desigualdad, donde la condición de holgura complementaria obliga a analizar combinaciones de restricciones activas e inactivas.</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Entendía cada condición de KKT por separado, pero al combinarlas mezclaba el orden o la lógica de qué caso probar primero. Pensé que los 4 casos eran las 4 condiciones, por eso la idea de que "solo puede ser un caso pero deben cumplirse las 4 condiciones" era bastante confusa.</p>
+          <div class="error-section-label">Corrección realizada</div>
+          <p>Con dos restricciones, los cuatro posibles casos surgen de las combinaciones de activación: ambas activas, sólo una activa, solo la otra activa, o ninguna activa. El orden correcto es: plantear cada caso, resolver el sistema resultante, y solo aceptar el candidato si TODAS las condiciones KKT se satisfacen simultáneamente.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>Conocer las piezas no es lo mismo que saber combinarlas. KKT pide una lógica sistemática: probar, verificar condiciones y descartar si falla alguna. Al final entendí que condiciones y casos son dos cosas diferentes.</p>
+        </div>
+      </div>
+
+      <!-- E7 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E07</span>
+          <h3>KKT (y en general) — Resolver Antes de Terminar de Analizar</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>Resolución de ejercicios de KKT, y en general de modelación en otros temas del curso (PL, transporte, multiobjetivo).</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Empezaba a resolver matemáticamente sin haber analizado completamente las variables y la estructura del problema, deteniéndome en el nivel de comprensión que me resultaba suficiente en vez de "exprimir" el análisis previo del enunciado.</p>
+          <div class="error-section-label">Corrección realizada</div>
+          <p>Adopté el hábito de analizar de manera profunda el problema y sus variables antes de empezar a resolver: buscar términos y conceptos que no entendía, analizar la posibilidad de cada variable e intentar anticipar el resultado, en vez de avanzar apenas reconocía el tipo general de ejercicio.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>Ser ordenada y entender bien el enunciado antes de operar es tan importante como el procedimiento matemático en sí mismo. Varios errores que parecían "de cálculo" eran en realidad errores de comprensión del problema. Este es probablemente el error más significativo de toda mi bitácora.</p>
+        </div>
+      </div>
+
+      <!-- E8 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E08</span>
+          <h3>Transporte/Transbordo/Asignación — Solo Herramienta sin Matemática</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>Modelos de transporte, transbordo y asignación, impartida por el profesor Cárdenas con apoyo de software especializado.</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Me conformé con entender la teoría y usar la herramienta de software para obtener soluciones, sin buscar ejercicios adicionales para practicar manualmente el lado matemático del método.</p>
+          <div class="error-section-label">Corrección realizada</div>
+          <p>Busqué ejercicios manuales de transporte y asignación extras, y me di cuenta que habíamos hecho cosas parecidas en cálculo. Instalé el programa del profesor e intenté analizar la lógica detrás de las cosas que hacía para posteriormente resolverlas en papel.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>No ser extremista: pasé de tener todo el conocimiento matemático e ignorar la teoría a tener toda la teoría e ignorar el procedimiento matemático. Debe haber un punto medio. Este es el único error que reconozco que sigue sin estar corregido al 100%: hoy entiendo la lógica conceptual de transporte pero no podría resolver a mano un problema de transbordo sin apoyo.</p>
+        </div>
+      </div>
+
+      <!-- E9 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E09</span>
+          <h3>Portafolios — Modelos Más Allá de Markowitz</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>Unidad de optimización de portafolios (Markowitz, CVaR, Black-Litterman, optimización robusta).</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Me intimidé ante las fórmulas y los modelos presentados más allá de Markowitz, y no profundicé en ellos por cuenta propia, conformándome con una comprensión superficial del propósito general.</p>
+          <div class="error-section-label">Corrección realizada</div>
+          <p>Repasé el propósito de cada modelo a nivel conceptual: CVaR mide la pérdida esperada en el peor de los escenarios, Black-Litterman combina el equilibrio del mercado con la opinión del inversionista, y la optimización robusta no usa estimación de retornos sino conjuntos de incertidumbre.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>El aprendizaje está muy ligado a la aplicación práctica. Los temas que no se ven en un ejercicio o proyecto concreto quedan más débiles. Mi dominio de los otros portafolios sigue siendo nivel conceptual; podría explicar qué resuelven y por qué existen, pero no podría implementarlos desde cero.</p>
+        </div>
+      </div>
+
+      <!-- E10 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E10</span>
+          <h3>Optimización Multiobjetivo — Falta de Comprensión</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>Últimas clases de optimización multiobjetivo.</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Comprendía el concepto general y las matemáticas básicas, pero no lograba conectar correctamente las restricciones del problema con el método de resolución. Al intentar entender matemáticamente sin pasar por la representación gráfica, perdía la intuición visual de cómo las restricciones definen la frontera de soluciones.</p>
+          <div class="error-section-label">Corrección realizada</div>
+          <p>Establecí como rutina personal resolver primero gráficamente cuando era posible y luego matemáticamente, para entender la relación del procedimiento. Esto sí me ayudó a distinguir entre los métodos disponibles, con apoyo de la Inteligencia Artificial.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>Esta es la zona más débil que tengo. En vacaciones y en tiempo libre queda como compromiso personal entender y lograr resolver estos ejercicios que servirán en el futuro.</p>
+        </div>
+      </div>
+
+      <!-- E11 -->
+      <div class="error-card">
+        <div class="error-header" onclick="toggleCard(this)">
+          <span class="error-number">E11</span>
+          <h3>Portafolios — Implementación en Google Colab sin Bases Teóricas</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="error-body">
+          <div class="error-section-label">Contexto</div>
+          <p>Proyecto final de portafolio de inversión, implementación en Google Colab, sobre activos seleccionados por mí.</p>
+          <div class="error-section-label">Error cometido</div>
+          <p>Comencé a generar el código del portafolio sin tener consolidadas las bases teóricas financieras básicas (qué es un activo refugio, qué representa la covarianza entre activos, por qué la diversificación reduce el riesgo total), pese a estudiar ingeniería financiera.</p>
+          <div class="error-section-label">Corrección realizada</div>
+          <p>Dediqué un día completo a repasar toda la teoría financiera básica: activos refugio, matriz de covarianza, lógica de diversificación, antes de continuar con la implementación del código. Usé la IA de manera intensiva para resolver dudas mientras programaba, estando más de 6 horas frente a la computadora.</p>
+          <div class="error-section-label">Aprendizaje</div>
+          <p>No debería empezar a resolver un problema sin antes entender la teoría detrás del mismo. Cuando empecé a exigir más de mí misma, dedicar tiempo extra y hacer preguntas activas en vez de aceptar la primera respuesta, logré entender de verdad el portafolio completo. Esta fue la base de toda la bitácora y considero que fue el aprendizaje más sólido del semestre.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN III: AUDITORÍA SIMPLEX -->
+  <section class="section" id="sec3">
+    <div class="section-eyebrow">
+      <span class="section-num">SECCIÓN III</span>
+      <span class="section-tag">Pensamiento Crítico</span>
+    </div>
+    <h2>Auditoría Simplex — Detección de Errores</h2>
+    <p class="section-subtitle">Se solicitó a una IA que resolviera un problema de PL (Simplex + Dual + Análisis de Sensibilidad) introduciendo errores deliberados. La siguiente sección actúa como auditoría técnica identificando cada error, justificándolo conceptualmente y proponiendo la corrección correspondiente.</p>
+
+    <div class="audit-intro">
+      <strong>Problema auditado:</strong> Una empresa manufacturera produce Producto A (x₁) y Producto B (x₂). La utilidad por unidad es $4 y $3 respectivamente. Disponibilidad: 8 h de mano de obra y 6 h de maquinaria. A requiere 2 h mano de obra + 1 h maquinaria; B requiere 1 h + 2 h. Se busca maximizar Z = 4x₁ + 3x₂, s.a. 2x₁ + x₂ ≤ 8, x₁ + 2x₂ ≤ 6, x₁, x₂ ≥ 0.
+    </div>
+
+    <!-- AUDIT CARD 1 -->
+    <div class="audit-card">
+      <div class="audit-card-header">
+        <span class="err-tag">ERROR #1</span>
+        <h3>Variable saliente incorrecta en la primera iteración</h3>
+      </div>
+      <div class="audit-card-body">
+        <div class="audit-field">
+          <div class="audit-field-label">Error detectado</div>
+          <p>La IA calcula correctamente las razones mínimas (8/2 = 4 para s₁ y 6/1 = 6 para s₂), pero elige s₂ como variable saliente justificando con "en maximización se busca el mayor cociente". Elige 6 en lugar de 4.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Justificación técnica</div>
+          <p>La variable saliente debe corresponder a la fila con el menor cociente positivo bᵢ/aᵢ, donde aᵢ &gt; 0. Esta regla es universal para que todas las variables básicas sean no negativas después del pivoteo. No tiene relación con si el problema es de maximización o minimización. Si elegimos el cociente mayor, se viola la condición de no negatividad de la base resultante.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Corrección propuesta</div>
+          <div class="correction-box">
+            <p>La variable saliente correcta es s₁ (razón mínima = 4). El elemento pivote es 2. Nueva fila x₁ = fila s₁ ÷ 2:</p>
+          </div>
+          <div class="math-block">Nueva fila x₁: [1, 1/2, 1/2, 0, 4]
+Actualización fila s₂: [1,2,0,1,6] − 1×[1,1/2,1/2,0,4] = [0, 3/2, −1/2, 1, 2]
+Actualización fila Z: [−4,−3,0,0,0] − (−4)×[1,1/2,1/2,0,4] = [0, −1, 2, 0, 16]
+
+Tabla correcta tras iteración 1:
+Base  x₁   x₂   s₁   s₂    b
+x₁    1    1/2  1/2   0     4
+s₂    0    3/2  −1/2  1     2
+Z     0    −1    2    0    16</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT CARD 2 -->
+    <div class="audit-card">
+      <div class="audit-card-header">
+        <span class="err-tag">ERROR #2</span>
+        <h3>Declarar "solución óptima" cuando la solución es infactible</h3>
+      </div>
+      <div class="audit-card-body">
+        <div class="audit-field">
+          <div class="audit-field-label">Error detectado</div>
+          <p>La IA ve que todos los coeficientes de la fila Z son ≥ 0 en su tabla resultante y concluye inmediatamente que se ha alcanzado la solución óptima, sin revisar los valores del vector b. La tabla obtenida tiene b = −4 en la fila de s₁, lo que indica infactibilidad.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Justificación técnica</div>
+          <p>Una solución básica con algún bᵢ &lt; 0 es infactible: el punto no es parte de la región factible y no puede ser óptimo. Verificación directa: con la "solución" reportada x₁ = 6, x₂ = 0, se tiene 2(6) + 0 = 12 &gt; 8, violando la primera restricción.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Corrección propuesta</div>
+          <div class="correction-box">
+            <p>Continuando desde la tabla correcta del Error #1, la variable entrante es x₂ (coef. −1 en Z). Tras el pivoteo:</p>
+          </div>
+          <div class="math-block">Nueva fila x₂: [0, 3/2, −1/2, 1, 2] ÷ (3/2) = [0, 1, −1/3, 2/3, 4/3]
+Fila x₁: [1, 1/2, 1/2, 0, 4] − (1/2)×[0, 1, −1/3, 2/3, 4/3] = [1, 0, 2/3, −1/3, 10/3]
+Fila Z: [0, −1, 2, 0, 16] − (−1)×[0, 1, −1/3, 2/3, 4/3] = [0, 0, 5/3, 2/3, 52/3]
+
+Tabla óptima correcta:
+Base  x₁   x₂    s₁    s₂    b
+x₁    1    0    2/3  −1/3  10/3
+x₂    0    1   −1/3   2/3   4/3
+Z     0    0    5/3   2/3   52/3
+
+Solución real: x₁ = 10/3, x₂ = 4/3, Z* = 52/3 ≈ 17.33</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT CARD 3 -->
+    <div class="audit-card">
+      <div class="audit-card-header">
+        <span class="err-tag">ERROR #3</span>
+        <h3>Restricción de signo incorrecta en las variables duales</h3>
+      </div>
+      <div class="audit-card-body">
+        <div class="audit-field">
+          <div class="audit-field-label">Error detectado</div>
+          <p>La IA construye el dual con la restricción y₁, y₂ ≤ 0, cuando la transformación correcta es y₁, y₂ ≥ 0.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Justificación técnica</div>
+          <p>Para un primal de maximización con restricciones ≤, las variables duales deben ser no negativas (yᵢ ≥ 0). Cada variable dual representa el precio sombra de la restricción i: cuánto aumentaría el valor óptimo de Z si se incrementara en una unidad la disponibilidad del recurso i. Un precio sombra negativo significaría que tener más recurso empeora el objetivo, lo cual no tiene sentido en un problema de maximización con restricciones ≤.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Corrección propuesta</div>
+          <div class="correction-box">
+            <p>El dual correcto es: Minimizar W = 8y₁ + 6y₂, s.a. 2y₁ + y₂ ≥ 4, y₁ + 2y₂ ≥ 3, <strong>y₁, y₂ ≥ 0</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT CARD 4 -->
+    <div class="audit-card">
+      <div class="audit-card-header">
+        <span class="err-tag">ERROR #4</span>
+        <h3>Holgura complementaria sobre una solución primal infactible</h3>
+      </div>
+      <div class="audit-card-body">
+        <div class="audit-field">
+          <div class="audit-field-label">Error detectado</div>
+          <p>La IA usa las condiciones de holgura complementaria usando x₁ = 6, x₂ = 0 como si fuera la solución primal óptima, obteniendo s₁ = −4. En lugar de notar que s₁ &lt; 0 es incorrecto, continúa operando con ese valor.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Justificación técnica</div>
+          <p>Las condiciones de holgura complementaria solo son válidas cuando x* es una solución primal factible y óptima. Si x* no es factible —como es el caso, donde 2(6) + 0 = 12 &gt; 8 viola la restricción 1— cualquier valor dual obtenido a partir de ellas estará mal. La solución dual resultante (y₁ = 0, y₂ = 2, W = 12) no satisface las condiciones del teorema de dualidad fuerte.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Corrección propuesta</div>
+          <div class="correction-box">
+            <p>Usando la solución primal correcta x₁ = 10/3, x₂ = 4/3:</p>
+          </div>
+          <div class="math-block">s₁ = 8 − 2(10/3) − 4/3 = 8 − 8 = 0  → restricción activa → y₁ puede ser ≠ 0
+s₂ = 6 − 10/3 − 2(4/3) = 6 − 6 = 0 → restricción activa → y₂ puede ser ≠ 0
+
+Sistema dual: 2y₁ + y₂ = 4  y  y₁ + 2y₂ = 3
+Solución: y₁ = 5/3,  y₂ = 2/3
+Verificación: W = 8(5/3) + 6(2/3) = 40/3 + 12/3 = 52/3 = Z* ✓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT CARD 5 -->
+    <div class="audit-card">
+      <div class="audit-card-header">
+        <span class="err-tag">ERROR #5</span>
+        <h3>Usar "aproximación" para justificar la supuesta "dualidad fuerte"</h3>
+      </div>
+      <div class="audit-card-body">
+        <div class="audit-field">
+          <div class="audit-field-label">Error detectado</div>
+          <p>La IA detecta que Z = 24 ≠ W = 12, lo que viola la dualidad fuerte, pero en lugar de reconocer los errores acumulados, indica que "aproximadamente se cumple la condición de dualidad".</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Justificación técnica</div>
+          <p>El teorema de dualidad fuerte establece que si el problema primal tiene solución óptima finita, entonces el dual también tiene solución óptima finita y los valores óptimos son exactamente iguales: Z = W. No existe una versión "aproximada". La desigualdad Z ≠ W es una contradicción matemática que prueba que al menos una de las dos soluciones es incorrecta. La desigualdad actúa como un detector de errores.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Corrección propuesta</div>
+          <div class="correction-box">
+            <p>Cuando Z ≠ W, se deben revisar ambas soluciones desde el principio. La corrección de la solución primal (Z = 52/3) y del dual (W = 52/3) confirma que la dualidad fuerte sí se cumple exactamente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT CARD 6 -->
+    <div class="audit-card">
+      <div class="audit-card-header">
+        <span class="err-tag">ERROR #6</span>
+        <h3>Interpretación incorrecta del precio sombra</h3>
+      </div>
+      <div class="audit-card-body">
+        <div class="audit-field">
+          <div class="audit-field-label">Error detectado</div>
+          <p>La IA afirma que el precio sombra de la restricción 1 es el coeficiente de s₁ en la fila Z de la tabla óptima y lo reporta como 0. Su tabla no era óptima, y el precio sombra real no es 0 sino 5/3.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Consecuencias del error</div>
+          <p>Indicar un precio sombra de 0 significa decirle a la empresa que disponer de más horas de trabajo no genera ningún beneficio adicional. En realidad, cada hora adicional de mano de obra incrementa la utilidad en 5/3 ≈ $1.67.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Corrección propuesta</div>
+          <div class="correction-box">
+            <p>De la tabla Simplex óptima correcta: precio sombra restricción 1 (mano de obra): y₁* = 5/3 ≈ $1.67 por hora adicional. Precio sombra restricción 2 (maquinaria): y₂* = 2/3 ≈ $0.67 por hora adicional.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT CARD 7 -->
+    <div class="audit-card">
+      <div class="audit-card-header">
+        <span class="err-tag">ERROR #7</span>
+        <h3>Uso de la matriz identidad como B⁻¹ y rango de sensibilidad inválido</h3>
+      </div>
+      <div class="audit-card-body">
+        <div class="audit-field">
+          <div class="audit-field-label">Error detectado</div>
+          <p>La IA usa B⁻¹ = [[1,0],[0,1]] (la matriz identidad) para calcular los rangos de sensibilidad, obteniendo un rango b₁ ∈ [0, +∞). La IA tomó la base inicial como si fuera la base final.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Justificación técnica</div>
+          <p>B⁻¹ es la inversa de la matriz formada por las columnas de las variables básicas en la solución óptima. Las variables básicas son x₁ y x₂, con columnas [2,1] y [1,2] en el sistema original, por lo que B = [[2,1],[1,2]] y B⁻¹ = (1/3)[[2,−1],[−1,2]]. El límite superior existe porque el coeficiente −1/3 en B⁻¹ es negativo, lo que la IA ignoró al usar la identidad.</p>
+        </div>
+        <div class="audit-field">
+          <div class="audit-field-label">Corrección propuesta</div>
+          <div class="math-block">Con B⁻¹ correcta:
+B⁻¹ × [8+Δ, 6]ᵀ = (1/3)[10+2Δ, 4−Δ]ᵀ
+
+Para mantener factibilidad (ambos componentes ≥ 0):
+  10 + 2Δ ≥ 0  →  Δ ≥ −5  →  b₁ ≥ 3
+  4 − Δ ≥ 0    →  Δ ≤ 4   →  b₁ ≤ 12
+
+Rango correcto: b₁ ∈ [3, 12]
+(Fuera de ese intervalo la base óptima cambia y es necesario re-resolver)</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SECCIÓN IV: APLICACIONES REALES -->
+  <section class="section" id="sec4">
+    <div class="section-eyebrow">
+      <span class="section-num">SECCIÓN IV</span>
+      <span class="section-tag">Contexto Profesional</span>
+    </div>
+    <h2>Aplicaciones Reales de la Optimización</h2>
+    <p class="section-subtitle">Tres casos donde los temas avanzados durante el curso tienen impacto directo en la toma de decisiones. El valor de la optimización no se basa solo en resolver un algoritmo, sino en la capacidad de traducir una situación real en un problema matemático.</p>
+
+    <div class="cases-grid">
+
+      <!-- CASO 1 -->
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-icon">📈</div>
+          <div>
+            <div class="case-tag">Caso 1 · Finanzas</div>
+            <h3>Optimización de Portafolios de Inversión</h3>
+          </div>
+        </div>
+        <div class="case-body">
+          <h4>Problema</h4>
+          <p>Una gestora de fondos debe decidir cómo distribuir el capital de sus clientes en un grupo de activos financieros. Se busca maximizar el retorno esperado sin asumir un nivel de riesgo inaceptable. Los activos no actúan independientemente: algunos suben juntos, otros se mueven en direcciones opuestas.</p>
+          <h4>Variables de decisión</h4>
+          <p>wᵢ = proporción del capital total invertida en el activo i, para i = 1, 2, ..., n.</p>
+          <h4>Restricciones</h4>
+          <ul>
+            <li>Presupuesto: Σwᵢ = 1 (todo el capital debe estar invertido)</li>
+            <li>No negatividad: wᵢ ≥ 0</li>
+            <li>Retorno mínimo: w⊤μ ≥ μobj</li>
+            <li>Peso máximo: wᵢ ≤ 0.30 (ningún activo supera el 30%)</li>
+          </ul>
+          <h4>Función objetivo</h4>
+          <p>Minimizar el riesgo: min w⊤Σw, donde Σ es la matriz de covarianzas. El conjunto de soluciones óptimas para distintos niveles de retorno forma la frontera eficiente de Markowitz.</p>
+          <h4>Técnica más adecuada</h4>
+          <p>Programación cuadrática (función objetivo cuadrática, restricciones lineales).</p>
+          <h4>Limitaciones</h4>
+          <ul>
+            <li>La matriz de covarianzas se construye con datos históricos; no garantiza estabilidad futura.</li>
+            <li>Sensible a errores en la estimación de retornos esperados.</li>
+            <li>Trata igual una ganancia del 10% que una pérdida del 10%; los inversionistas son asimétricamente más sensibles a perder.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CASO 2 -->
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-icon">🏭</div>
+          <div>
+            <div class="case-tag">Caso 2 · Producción</div>
+            <h3>Planificación de una Planta Manufacturera</h3>
+          </div>
+        </div>
+        <div class="case-body">
+          <h4>Problema</h4>
+          <p>Una empresa fabrica múltiples productos usando los mismos recursos: mano de obra, maquinaria y materia prima. Cada producto consume cantidades distintas de estos recursos y genera una utilidad diferente por unidad producida. La empresa debe saber cuántas unidades producir de cada producto para maximizar su utilidad total sin exceder la capacidad disponible.</p>
+          <h4>Variables de decisión</h4>
+          <p>xⱼ = cantidad de unidades a producir del producto j, para j = 1, 2, ..., n. Pueden ser continuas o discretas según el tipo de producto.</p>
+          <h4>Función objetivo</h4>
+          <p>Maximizar la utilidad total: max Z = Σcⱼxⱼ, donde cⱼ es la utilidad neta por unidad del producto j.</p>
+          <h4>Técnica más adecuada</h4>
+          <p>Programación lineal resuelta con el método Simplex. El análisis de sensibilidad es clave para saber cuánto aumenta la utilidad si se incrementa una unidad en la disponibilidad de cada recurso.</p>
+          <h4>Limitaciones</h4>
+          <ul>
+            <li>Los coeficientes de consumo se asumen fijos (no considera economías de escala).</li>
+            <li>No toma en cuenta la incertidumbre de la demanda.</li>
+            <li>Solo indica cuánto producir, no cuándo ni en qué orden.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CASO 3 -->
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-icon">🚚</div>
+          <div>
+            <div class="case-tag">Caso 3 · Transporte</div>
+            <h3>Distribución de Cargas en Red Logística</h3>
+          </div>
+        </div>
+        <div class="case-body">
+          <h4>Problema</h4>
+          <p>Una empresa de distribución tiene múltiples centros de almacenamiento en distintas ciudades y debe abastecer puntos de venta. Cada almacén tiene capacidad de oferta limitada y cada destino tiene una demanda que debe satisfacer. El costo de transportar una unidad varía según par origen-destino.</p>
+          <h4>Variables de decisión</h4>
+          <p>xᵢⱼ = cantidad de unidades transportadas desde el origen i hacia el destino j, para todo par (i, j).</p>
+          <h4>Función objetivo</h4>
+          <p>Minimizar el costo total: min Z = ΣᵢΣⱼ cᵢⱼ xᵢⱼ, donde cᵢⱼ es el costo unitario de transportar desde almacén i hasta destino j.</p>
+          <h4>Técnica más adecuada</h4>
+          <p>Programación lineal en redes. Solución inicial por esquina noroeste o costo mínimo, y optimización con el método MODI.</p>
+          <h4>Limitaciones</h4>
+          <ul>
+            <li>Costos de transporte se asumen constantes (no considera economías de escala).</li>
+            <li>No toma en cuenta el tiempo: minimiza costos pero no garantiza entregas dentro de plazo.</li>
+            <li>La demanda se trata como fija, cuando en realidad es variable.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN V: RACY'S STORE -->
+  <section class="section" id="sec5">
+    <div class="section-eyebrow">
+      <span class="section-num">SECCIÓN V</span>
+      <span class="section-tag">Caso de Estudio</span>
+    </div>
+    <h2>Caso: Racy's Store</h2>
+    <p class="section-subtitle">Planificación financiera de una cadena de almacenes durante seis meses (septiembre–febrero), resuelto mediante programación lineal.</p>
+
+    <div class="racys-card">
+      <div class="racys-card-header">
+        <h3>Racy's Store — Planificación de Liquidez</h3>
+        <p>Minimización del costo financiero neto total durante 6 meses</p>
+      </div>
+      <div class="racys-body">
+
+        <div class="racys-kpis">
+          <div class="kpi">
+            <div class="val">$3,328</div>
+            <div class="lbl">Costo financiero neto (miles USD)</div>
+          </div>
+          <div class="kpi">
+            <div class="val">$40K</div>
+            <div class="lbl">Préstamo bancario (mínimo permitido)</div>
+          </div>
+          <div class="kpi">
+            <div class="val">$0</div>
+            <div class="lbl">Atrasos a proveedores (todos los meses)</div>
+          </div>
+        </div>
+
+        <h4>Contexto</h4>
+        <p>Racy's Store necesita planificar cómo financiarse durante seis meses (septiembre–febrero). Hay meses donde la empresa necesita dinero para operar y meses donde le sobra. El tesorero tiene tres herramientas: préstamos sobre cuentas por cobrar, retraso de pagos a proveedores, y un préstamo bancario fijo por los 6 meses.</p>
+
+        <h4>Solución óptima</h4>
+        <p>El modelo encontró un costo financiero neto total de $3,328 miles. Las decisiones clave son:</p>
+        <ul style="margin-top: 0.5rem; padding-left: 1.4rem;">
+          <li>Tomar el préstamo bancario en su valor mínimo permitido: $40,000</li>
+          <li>Préstamos sobre cuentas por cobrar solo en meses críticos: $52,500 (sept.), $37,500 (oct.), $31,600 (dic.)</li>
+          <li>Invertir excedentes en bonos del gobierno en enero ($29,600) y febrero ($149,600)</li>
+          <li>No retrasar ningún pago a proveedores en ningún mes</li>
+        </ul>
+
+        <h4>Restricciones críticas</h4>
+        <p>Dos restricciones determinan la solución: el límite mínimo del préstamo bancario (el modelo exige al menos $40,000 y la solución elige exactamente ese valor porque tomar más sería innecesariamente caro), y los balances de caja mensuales. Diciembre es el mes más ajustado: el saldo de caja llega exactamente a cero, lo que significa que cualquier imprevisto ese mes dejaría a la empresa sin liquidez.</p>
+
+        <h4>Precios sombra e implicaciones gerenciales</h4>
+        <p>El precio sombra del límite mínimo del préstamo bancario indica que si la empresa pudiera negociar un mínimo menor a $40,000, su costo total bajaría. Esto tiene sentido porque el préstamo bancario es la fuente más cara, mientras que los préstamos sobre cuentas por cobrar cuestan solo 1.5% mensual y los bonos generan un ingreso del 0.5% mensual.</p>
+        <p style="margin-top: 0.6rem;">La estrategia óptima combina financiamiento con cuentas por cobrar, evita los atrasos a proveedores (costo del 3%, demasiado alto), y convierte los excedentes de los últimos meses en una fuente de ingreso mediante bonos. El modelo le dice al tesorero exactamente cuándo pedir prestado, cuánto, y cuándo es mejor invertir en lugar de guardar el dinero en caja.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN VI: REFLEXIÓN FINAL -->
+  <section class="section" id="sec6">
+    <div class="section-eyebrow">
+      <span class="section-num">SECCIÓN VI</span>
+      <span class="section-tag">Metacognición</span>
+    </div>
+    <h2>Reflexión Final</h2>
+    <p class="section-subtitle">Respuestas a las seis preguntas de cierre del semestre. Haz clic en cada pregunta para ver la respuesta.</p>
+
+    <div class="questions-list">
+
+      <div class="q-item">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">P1</span>
+          <h3>¿Cuál fue el concepto más difícil de la materia?</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="q-body">
+          <p>Tengo que separar esta respuesta en dos partes porque la "dificultad" que tuve tiene dos caras diferentes. Matemáticamente, el concepto más difícil fueron las condiciones KKT. No solo porque el procedimiento de resolución es largo y necesita que analice los múltiples casos al mismo tiempo, sino porque llegué a la materia sin haber pulido muchos conceptos que necesitaba para este tema, por ejemplo los multiplicadores de Lagrange. Eso me obligó a ponerme al día con ayuda de la IA antes de poder siquiera empezar con KKT. Al final, cuando entendí el proceso, sentí que había tardado el doble de lo necesario por esa brecha del principio.</p>
+          <p style="margin-top: 0.7rem;">Por otro lado, en términos de tiempo y esfuerzo, lo que más me costó fue el proyecto del portafolio de inversión, no porque la matemática fuera imposible, sino porque significaba tener dominio de la teoría financiera, del modelo matemático y del código. Cada una de esas tres partes necesitaba atención por separado, y cuando tuve una semana para ponerme al día y unirlas en un solo proyecto, me enfrenté a uno de los momentos más pesados y complejos del semestre.</p>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">P2</span>
+          <h3>¿Cuál fue el error más importante que cometiste?</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="q-body">
+          <p>Mi error más importante no fue matemático sino de actitud. A lo largo del semestre me conformé con el material que se nos entregaba en clase: leía los apuntes, seguía los ejemplos, entendía el procedimiento mientras lo tenía frente a mí, y daba por terminado el trabajo. No investigaba por mi cuenta, no buscaba ejercicios extras y no profundizaba más allá de lo que se pedía.</p>
+          <p style="margin-top: 0.7rem;">Recién al final del semestre, cuando me senté un día entero a trabajar en el proyecto de portafolios desde cero (buscando concepto por concepto), me di cuenta de la diferencia entre entender algo cuando te lo explican y realmente dominarlo. Ese día aprendí más que en varias semanas. Ojalá hubiera adoptado esa forma de trabajar desde el principio del semestre.</p>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">P3</span>
+          <h3>¿Qué tema aún no dominas completamente?</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="q-body">
+          <p>Hay dos temas donde siento que me falta trabajo. El primero es la optimización multiobjetivo: entiendo qué pide el problema y comprendo el concepto de la frontera de Pareto, pero a nivel teórico me falta pulir conceptos, y a nivel práctico, intentar resolver ejercicios de forma independiente todavía me resulta difícil.</p>
+          <p style="margin-top: 0.7rem;">El segundo es el conjunto de modelos avanzados de portafolios que el profesor nos presentó. Reconozco y entiendo el propósito general, pero no podría formularlos y mucho menos resolverlos sola. Son herramientas que tendré que profundizar en el futuro, especialmente considerando que estamos involucrados en el área financiera.</p>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">P4</span>
+          <h3>¿Qué harías diferente si cursaras nuevamente la materia?</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="q-body">
+          <p>Haría tres cosas distintas desde el primer día. Primero, leería el material antes de cada clase en lugar de después, para llegar con preguntas concretas en lugar de forma pasiva; sobre todo no tendría miedo a decir cuando no entiendo algo. Segundo, buscaría material complementario por mi cuenta en lugar de limitarme a lo que se entrega en clase. Y tercero, practicaría cada procedimiento de forma independiente después de aprenderlo: cerrar mis apuntes e intentar resolver un ejercicio incluso si no tengo clases ese día, solo para verificar si realmente lo domino o solo creo que lo domino.</p>
+          <p style="margin-top: 0.7rem;">En resumen, habría tratado la materia con más proactividad y menos pasividad desde el inicio.</p>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">P5</span>
+          <h3>¿Qué aplicación profesional consideras más relevante?</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="q-body">
+          <p>Sin dudas la aplicación en finanzas. No únicamente en inversiones (aunque me encantó hacer el portafolio), sino en todos los aspectos financieros: planificación de liquidez como el caso de Racy's, gestión de riesgo, asignación de capital, etc. Me gustaron también los problemas de producción, pero lo que realmente me llama la atención es poder aplicar todo lo que aprendimos (o al menos que sirva de base) para tomar decisiones financieras reales.</p>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">P6</span>
+          <h3>¿Qué cambió en tu manera de pensar después de estudiar optimización matemática?</h3>
+          <span class="toggle">▼</span>
+        </div>
+        <div class="q-body">
+          <p>Cambió algo fundamental en cómo entiendo mi propia carrera. Siempre creí que finanzas era una ciencia socio-matemática; que la parte humana, institucional y cualitativa era lo principal y que los números eran una herramienta de apoyo. Después de este semestre entiendo que es al revés: las finanzas son matemática construida sobre una red social. La estructura está en las ecuaciones y el contexto en los supuestos.</p>
+          <p style="margin-top: 0.7rem;">También me di cuenta de algo más personal: soy conformista con la información que tengo. Me acostumbré a trabajar con lo que me dan sin cuestionar si hay más, si hay mejor calidad de información o si hay una perspectiva diferente. Ese hábito me limitó este semestre y quiero cambiarlo.</p>
+          <p style="margin-top: 0.7rem;">Por último, este semestre me convenció de que programar ya no es opcional. Ya no es una habilidad que te diferencia, es un requisito básico, igual que el inglés. No saber programar en el mundo profesional de hoy es una desventaja. Eso es algo que voy a atender en los próximos meses y en mi tiempo libre.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ANEXOS -->
+  <section class="section" id="anexos">
+    <div class="section-eyebrow">
+      <span class="section-num">ANEXOS</span>
+      <span class="section-tag">Evidencia del Proceso</span>
+    </div>
+    <h2>Evidencia del Proceso</h2>
+    <p class="section-subtitle">Documentación del proceso de elaboración: borradores del mapa conceptual, historial de versiones y decisiones clave tomadas durante el desarrollo.</p>
+
+    <div class="annex-block">
+      <h3>Mapa Conceptual — Borradores</h3>
+      <p>Tuve dos borradores aproximadamente porque no sabía cómo distribuir y conectar los conceptos que quería incluir en el mapa. El proceso de iteración comenzó el 20 de junio a las 9:42 y la versión actual fue subida el 21 de junio a las 22:43, con más de 15 versiones registradas en el historial de Miro y Google Docs.</p>
+    </div>
+
+    <div class="annex-block">
+      <h3>Tres Decisiones Importantes Durante el Desarrollo</h3>
+      <div class="decision-item">
+        <div class="decision-num">1</div>
+        <p>Al principio quería usar el caso de George Johnson para la Sección V (era fácil de explicar). Pero luego recordé el caso de Racy's, que tenía todo lo que avanzamos en el semestre (precios sombra, restricciones, decisiones clave). A pesar de que me costó más trabajo e incluso me daba miedo, creo que al asumir el riesgo realmente me retó y cuestionó lo que sabía.</p>
+      </div>
+      <div class="decision-item">
+        <div class="decision-num">2</div>
+        <p>Mi primer instinto era empezar por el mapa conceptual (Sección I). Pero decidí hacerlo al final porque necesitaba recordar todo el contenido de la materia. Incluso hay cosas de la bitácora que no recordaba que había hecho, y al final pude añadirlas al mapa. Así también tenía más claro cómo relacionar los conceptos.</p>
+      </div>
+      <div class="decision-item">
+        <div class="decision-num">3</div>
+        <p>Para la auditoría (Sección III) podía usar solo un caso Simplex, pero le pedí a la IA que formulara un problema erróneo con las tres partes del semestre (Simplex, dual y sensibilidad). Me tomó más tiempo del esperado, pero pude repasar conceptos, especialmente de sensibilidad.</p>
+      </div>
+    </div>
+
+    <div class="annex-block">
+      <h3>Dos Errores Detectados Durante la Elaboración</h3>
+      <div class="decision-item">
+        <div class="decision-num">1</div>
+        <p>Al armar el mapa me costó muchísimo decidir cómo conectar y distribuir los conceptos. Varias veces tuve que reorganizar todo y luego lo deshacía porque al final todo conecta con todo. Me daba inseguridad presentar un mapa mal hecho. Al final, repasando los apuntes, encontré relaciones desde mi punto de vista y logré hacer un mapa que me gustaba y sobre todo que entendía.</p>
+      </div>
+      <div class="decision-item">
+        <div class="decision-num">2</div>
+        <p>Durante la Sección III había momentos en que detectaba algo raro en la solución pero no estaba segura si era en serio un error o si el error era yo. Me pasó especialmente en análisis de sensibilidad. Tuve que volver a los apuntes para confirmar antes de escribir las justificaciones y correcciones con seguridad.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="footer">
+    <p><span class="gold">Cecilia Claudia Crespo Caballero</span><br>
+    Optimización Matemática · Semestre I – 2026<br>
+    Universidad Católica Boliviana "San Pablo" · ePC Business School</p>
+  </div>
+
+</main>
+
+<script>
+  // Toggle error cards
+  function toggleCard(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    header.classList.toggle('open', !isOpen);
+    body.classList.toggle('open', !isOpen);
+  }
+
+  // Toggle reflection questions
+  function toggleQ(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    header.classList.toggle('open', !isOpen);
+    body.classList.toggle('open', !isOpen);
+  }
+
+  // Active sidebar link on scroll
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('#nav a');
+
+  function updateActive() {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top <= 120) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  document.getElementById('main').addEventListener('scroll', updateActive);
+  window.addEventListener('scroll', updateActive);
+
+  // Smooth scroll for nav links
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
